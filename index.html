@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Delight</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: #f7f2e8;
+      color: #333;
+    }
+    /* HERO SECTION */
+    .hero {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .btn {
+      padding: 12px 25px;
+      background: #d4996a;
+      color: #fff;
+      border-radius: 30px;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #b87d52;
+    }
+
+    /* MENU SECTION */
+    .menu-section {
+      padding: 60px 10%;
+      text-align: center;
+    }
+    .menu-section h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #6b3e2e;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .menu-item {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .menu-item:hover {
+      transform: translateY(-10px);
+    }
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .menu-item h3 {
+      margin-bottom: 10px;
+      color: #6b3e2e;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #6b3e2e;
+      color: #fff;
+      padding: 25px;
+      text-align: center;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Café Delight</h1>
+    <p>Your daily dose of delicious moments</p>
+    <button class="btn" onclick="scrollToMenu()">Explore Menu</button>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section class="menu-section" id="menu">
+    <h2>Our Delight Menu</h2>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <footer>
+    © 2025 Café Delight | Crafted with Love ☕
+  </footer>
+
+  <script>
+    // MENU DATA
+    const menuItems = [
+      {name: 'Cappuccino', img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348'},
+      {name: 'Iced Latte', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93'},
+      {name: 'Mocha', img: 'https://images.unsplash.com/photo-1529070538774-1843cb3265df'},
+      {name: 'Croissant', img: 'https://images.unsplash.com/photo-1542838687-2ec99a3b8e1e'},
+      {name: 'Chocolate Cake', img: 'https://images.unsplash.com/photo-1562440499-64c9a111f713'},
+      {name: 'Blueberry Muffin', img: 'https://images.unsplash.com/photo-1588195535128-5c6b1ba05c92'},
+      {name: 'Pasta Alfredo', img: 'https://images.unsplash.com/photo-1604908812912-6c6e057f5618'},
+      {name: 'Veggie Sandwich', img: 'https://images.unsplash.com/photo-1603046891744-cf2f03dc02a0'}
+    ];
+
+    const menuGrid = document.getElementById('menuGrid');
+
+    menuItems.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'menu-item';
+      div.innerHTML = `
+        <img src="${item.img}" alt="${item.name}">
+        <h3>${item.name}</h3>
+        <p>Freshly prepared & full of flavor!</p>
+      `;
+      menuGrid.appendChild(div);
+    });
+
+    function scrollToMenu() {
+      document.getElementById('menu').scrollIntoView({behavior: 'smooth'});
+    }
+  </script>
+
+</body>
+</html>
